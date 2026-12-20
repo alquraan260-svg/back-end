@@ -1,28 +1,23 @@
 ﻿
 using System;
 
-// Abstract Base Class
 abstract class Notification
 {
     protected string message;
 
-    // Constructor
     public Notification(string message)
     {
         this.message = message;
     }
-
-    // Abstract Method
+    
     public abstract void Send();
 
-    // Regular Method
     public void Preview()
     {
         Console.WriteLine("Message: " + message);
     }
 }
 
-// Email Notification
 class EmailNotification : Notification
 {
     private string emailAddress;
@@ -40,7 +35,6 @@ class EmailNotification : Notification
     }
 }
 
-// SMS Notification
 class SMSNotification : Notification
 {
     private string phoneNumber;
@@ -58,7 +52,6 @@ class SMSNotification : Notification
     }
 }
 
-// Push Notification
 class PushNotification : Notification
 {
     private string deviceID;
@@ -76,7 +69,6 @@ class PushNotification : Notification
     }
 }
 
-// Main Program
 class Program
 {
     static void Main()
